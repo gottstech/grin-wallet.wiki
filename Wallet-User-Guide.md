@@ -409,6 +409,26 @@ grin-wallet --floonet outputs -m 10.0 -s unspent -l 10
 total displayed outputs: 10
 ```
 
+For the detail usage, please use `--help` for it:
+```sh
+grin-wallet --floonet outputs --help
+
+grin-wallet-outputs 
+Raw wallet self owned output info (list of outputs)
+
+USAGE:
+    grin-wallet outputs [OPTIONS]
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+OPTIONS:
+    -l, --limit <limit>          Limit the maximum display lines (show the latest ones)
+    -m, --minvalue <minvalue>    Filter outputs by minimum value
+    -s, --status <status>        Filter outputs by status (unconfirmed/unspent/locked/spent)
+```
+
 ## txs
 
 Every time an operation is performed in your wallet (receive coinbase, send, receive), an entry is added to an internal transaction log containing vital information about the transaction. Because the Mimblewimble chain contains no identifying information whatsoever, this transaction log is necessary in order to allow your wallet to keep track of what was sent and received. To view the contents of the transaction log, use the `txs` command:
@@ -468,6 +488,30 @@ Transaction Log - Account 'default' - Block Height: 133851
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 total displayed txs: 2
+```
+
+For the detail usage, please use `--help` for it:
+```sh
+grin-wallet --floonet txs --help
+grin-wallet-txs 
+Display transaction information
+
+USAGE:
+    grin-wallet txs [OPTIONS]
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+
+OPTIONS:
+    -e, --enddate <enddate>        Filter txs by creation date from 'startdate' to 'enddate', with format '1970-01-01
+                                   00:00:00'
+    -i, --id <id>                  If specified, display transaction with given Id and all associated Inputs/Outputs
+    -l, --limit <limit>            Limit the maximum display lines (show the latest ones)
+    -s, --startdate <startdate>    Filter txs by creation date from 'startdate' to 'enddate', with format '1970-01-01
+                                   00:00:00'
+    -t, --type <type>              Filter txs by tx type (coinbase/rx/tx/rxc/txc, means
+                                   Coinbase/Received/Sent/ReceivedCanceled/SentCanceled)
 ```
 
 ## cancel
