@@ -1,5 +1,7 @@
-RECENT CHANGES:
+![Warning1](https://place-hold.it/850x30/f03c15/ffffff?text=Note:%20This%20guide%20is%20only%20for%20v1.x.x%20which%20has%20been%20obsoleted%20since%20Grin%20Wallet%20v2.0.0,%20please%20don't%20use%20it.&bold)
 
+RECENT CHANGES:
+* (30 Jun 2019) **Obsoleted** since Grin Wallet v2.0.0
 * (7 Feb 2019) Creation for Grin v1.0.x
 
 # Grin Wallet API Guide
