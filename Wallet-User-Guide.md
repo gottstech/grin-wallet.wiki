@@ -262,6 +262,12 @@ grin-wallet -l 14000 listen
 
 The wallet will listen for requests until the process is cancelled with `<Ctrl-C>`. Note that external ports/firewalls need to be configured properly if you're expecting requests from outside your local network (well out of the scope of this document).
 
+When listening start, you will see a green color tip which looks like:
+```Bash
+Listener for tn1-qvgsq0kd-7gvgqksg58fkqm9-ms5cplcllev4fnw-svevuqs2jukrtrc-guuvze started
+```
+The long string here is the Grin Relay address, you can tell your payer to send to your Grin Relay address.
+
 ## send
 
 The `send` command is the method through which you interactively send Grins to another party. This can either be an immediate synchronous exchange, as happens when contacting a listening wallet directly via http, or an asynchronous process, such as exchanging transaction files via email. 
@@ -328,7 +334,7 @@ When sending to self, the transaction will be created and posted to the chain in
 
 ### Other flags
 
-* `-m` 'Method', which can be 'http', 'file' or 'self' (described above). 
+* `-m` 'Method', which can be 'http', 'file', 'relay' or 'self' (described above). 
 
 * `-s` 'Selection strategy', which can be 'all' or 'smallest'. Since it's advantageous for outputs to be removed from the Grin chain, the default strategy for selecting inputs in Step 1 above is to use as many outputs as possible to consolidate your balance into a couple of outputs. This also drastically reduces your wallet size, so everyone wins. The downside is that the entire contents of your wallet remains locked until the transaction is  mined validated on the chain. To instead only select just enough inputs to cover the amount you want to send + fees, use:
 
@@ -348,6 +354,14 @@ command.
 ```sh
 grin-wallet send -f -d "http://192.168.0.10:13415" -g "This is from Dave" 60.00
 ```
+
+### Send via Grin Relay service
+
+The most simple way for personal user to receive Grin is to use the Grin Relay service, the usage looks like this:
+```Bash
+grin-wallet --floonet send 0.9 -d tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp -m relay
+```
+Put the payee's Grin Relay address as the destination and method with `relay`. Here the address `tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp` is a Floonet address.
 
 ## outputs
 
