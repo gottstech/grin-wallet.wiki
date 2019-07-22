@@ -22,6 +22,7 @@
     - [repost](#repost)
     - [check](#check)
     - [restore](#restore)
+    - [passwd](#passwd)
 - [Wallet Plugins](#wallet-plugins)
     - [Keybase](#keybase)
 
@@ -688,6 +689,20 @@ grin-wallet restore
 ```
 
 Note this operation can potentially take a long time. Once it's done, your wallet outputs should be restored, and you'll be able to transact with your restored wallet as before the backup. Your transaction log history is not restored, and will simply contain incoming transactions for each output found.
+
+## Passwd
+
+Change wallet password.
+
+```Bash
+grin-wallet passwd
+
+Password: 
+Changing password for wallet. Please Input your new password.
+Password: 
+Confirm Password: 
+Command 'passwd' completed successfully
+```
 
 # Wallet plugins
 
