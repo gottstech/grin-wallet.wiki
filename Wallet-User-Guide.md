@@ -23,6 +23,7 @@
     - [check](#check)
     - [restore](#restore)
     - [passwd](#passwd)
+    - [proof](#proof)
 - [Wallet Plugins](#wallet-plugins)
     - [Keybase](#keybase)
 
@@ -716,6 +717,43 @@ Changing password for wallet. Please Input your new password.
 Password: 
 Confirm Password: 
 Command 'passwd' completed successfully
+```
+
+## Proof
+
+Export or verify a transaction proof.
+
+### Export a Transaction Proof
+
+```Bash
+grin-wallet proof export -i 113 -f tx113.proof -m "an optional proof message here!"
+
+Proof exported to tx113.proof
+This file proves that 0.900000000 grin was sent.
+To:	tn1-qw3x5lvq-zu4mx5dzdr483hy-allyv00r0yualjs-y8vjqqpff730w8z-h7cwu3
+From:	tn1-qftfsjg4-gdqxxp6zayr0jv2-d9shyd7sqmwwfef-ruhgzr52q700rgg-dukzlv
+
+Outputs:
+	09182d88cd360dcfcc08b79530efad55800ade482be756f08ea42a15aa700e42e9
+Kernel Excess:
+	096150cd6b503ce43048079359de4660da555a461162860c6665ec473b802043d7
+Command 'proof' completed successfully
+```
+
+### Verify a Transaction Proof
+
+```Bash
+grin-wallet proof verify -f tx113.proof
+
+This file proves that 0.900000000 grin was sent.
+To:	tn1-qw3x5lvq-zu4mx5dzdr483hy-allyv00r0yualjs-y8vjqqpff730w8z-h7cwu3
+From:	tn1-qftfsjg4-gdqxxp6zayr0jv2-d9shyd7sqmwwfef-ruhgzr52q700rgg-dukzlv
+
+Outputs:
+	09182d88cd360dcfcc08b79530efad55800ade482be756f08ea42a15aa700e42e9
+Kernel Excess:
+	096150cd6b503ce43048079359de4660da555a461162860c6665ec473b802043d7
+Command 'proof' completed successfully
 ```
 
 # Wallet plugins
