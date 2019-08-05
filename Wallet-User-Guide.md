@@ -353,14 +353,14 @@ grin-wallet send -f -d "http://192.168.0.10:13415" 60.00
 command.
 
 ```sh
-grin-wallet send -f -d "http://192.168.0.10:13415" -g "This is from Dave" 60.00
+$ grin-wallet send -f -d "http://192.168.0.10:13415" -g "This is from Dave" 60.00
 ```
 
 ### Send via Grin Relay service
 
 The most simple way for personal user to receive Grin is to use the Grin Relay service, the usage looks like this:
 ```Bash
-grin-wallet --floonet send -d tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp 0.9
+$ grin-wallet --floonet send -d tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp 0.9
 ```
 Put the payee's Grin Relay address as the destination and method with `relay`. Here the address `tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp` is a Floonet address.
 
@@ -369,7 +369,7 @@ Put the payee's Grin Relay address as the destination and method with `relay`. H
 Simply displays all the the outputs in your wallet: e.g:
 
 ```sh
-grin-wallet outputs
+$ grin-wallet outputs
 Wallet Outputs - Account 'default' - Block Height: 49                                                                                                               
 ------------------------------------------------------------------------------------------------------------------------------------------------
  Key Id                Child Key Index  Block Height  Locked Until  Status       Is Coinbase?  Num. of Confirmations  Value         Transaction
@@ -392,12 +392,12 @@ Wallet Outputs - Account 'default' - Block Height: 12548
 Spent outputs are not shown by default. To show them, provide the `-s` flag.
 
 ```sh
-grin-wallet -s outputs
+$ grin-wallet -s outputs
 ```
 
 And we can query by a minimum output value, and/or an `OutputStatus` (unconfirmed/unspent/locked/spent), and/or limit the total display lines. For example:
 ```sh
-grin-wallet --floonet outputs -m 10.0 -s unspent -l 10
+$ grin-wallet --floonet outputs -m 10.0 -s unspent -l 10
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
  Output Commitment                                                   MMR Index  Block Height  Locked Until  Status   Coinbase?  # Confirms  Value         Tx 
@@ -451,7 +451,7 @@ OPTIONS:
 Every time an operation is performed in your wallet (receive coinbase, send, receive), an entry is added to an internal transaction log containing vital information about the transaction. Because the Mimblewimble chain contains no identifying information whatsoever, this transaction log is necessary in order to allow your wallet to keep track of what was sent and received. To view the contents of the transaction log, use the `txs` command:
 
 ```sh
-grin-wallet txs
+$ grin-wallet txs
 Transaction Log - Account 'default' - Block Height: 49                                                                                                                                                                                                                                                                                            
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Id  Type                 Shared Transaction Id                 Creation Time                      Confirmed?  Confirmation Time                  Num. Inputs  Num. Outputs  Amount Credited  Amount Debited  Fee          Net Difference
@@ -472,7 +472,8 @@ Transaction Log - Account 'default' - Block Height: 49
 To see the inputs/outputs associated with a particular transaction, use the `-i` switch providing the Id of the given transaction, e.g:
 
 ```sh
-grin-wallet txs -i 6
+$ grin-wallet txs -i 6
+
 Transaction Log - Account 'default' - Block Height: 49
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Id  Type         Shared Transaction Id                 Creation Time                      Confirmed?  Confirmation Time  Num. Inputs  Num. Outputs  Amount Credited  Amount Debited  Fee   Net Difference
@@ -492,7 +493,7 @@ Wallet Outputs - Block Height: 49
 
 And we can also query by tx type (i.e. `coinbase/rx/tx/rxc/txc`  for coinbase/received/sent/ReceivedCanceled/SentCanceled). For example:
 ```sh
-grin-wallet --floonet txs -l 50 -s "2019-05-02 01:33:31" -e "2019-05-04 00:00:00" -t tx
+$ grin-wallet --floonet txs -l 50 -s "2019-05-02 01:33:31" -e "2019-05-04 00:00:00" -t tx
 
 Transaction Log - Account 'default' - Block Height: 133851
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -509,7 +510,8 @@ total displayed txs: 2
 
 For the detail usage, please use `--help` for it:
 ```sh
-grin-wallet --floonet txs --help
+$ grin-wallet --floonet txs --help
+
 grin-wallet-txs 
 Display transaction information
 
@@ -536,7 +538,8 @@ OPTIONS:
 Simply displays all the the payments outputs in your wallet: e.g:
 
 ```sh
-grin-wallet --floonet payments
+$ grin-wallet --floonet payments
+
 Wallet Payments - Account 'default' - Block Height: 133859
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Output Commitment                                                   Block Height  Locked Until  Status       # Confirms  Value        Shared Transaction Id 
@@ -553,7 +556,8 @@ total displayed payments: 2
 
 And we can query by a minimum output value, and/or payment status (unconfirmed/confirmed), and/or limit the total display lines. For example:
 ```sh
-grin-wallet --floonet payments -l 10 -s confirmed
+$ grin-wallet --floonet payments -l 10 -s confirmed
+
 Wallet Payments - Account 'default' - Block Height: 133859
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Output Commitment                                                   Block Height  Locked Until  Status     # Confirms  Value        Shared Transaction Id 
@@ -582,7 +586,8 @@ total displayed payments: 9
 
 For the detail usage, please use `--help` for it:
 ```sh
-grin-wallet --floonet payments --help
+$ grin-wallet --floonet payments --help
+
 grin-wallet-payments 
 Raw wallet payment output info (list of outputs)
 
@@ -606,8 +611,8 @@ meaning the wallet has not seen any of the associated outputs on the chain. If i
 Running against the data above, as an example:
 
 ```sh
-grin-wallet cancel -i 6
-grin-wallet txs -i 6
+$ grin-wallet cancel -i 6
+$ grin-wallet txs -i 6
 Transaction Log - Account 'default' - Block Height: 49
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  Id  Type                     Shared Transaction Id                 Creation Time                      Confirmed?  Confirmation Time  Num. Inputs  Num. Outputs  Amount Credited  Amount Debited  Fee   Net Difference
@@ -628,7 +633,7 @@ If you're the sender of a posted transaction that doesn't confirm on the chain (
 To do this, look up the transaction id using the `grin-wallet txs` command, and using the id (say 3 in this example,) enter:
 
 ```sh
-grin-wallet repost -i 3
+$ grin-wallet repost -i 3
 ```
 
 This will attempt to repost the transaction to the chain. Note this won't attempt to send if the transaction is already marked as 'confirmed' within the wallet.
@@ -636,7 +641,7 @@ This will attempt to repost the transaction to the chain. Note this won't attemp
 You can also use the `repost` command to dump the transaction in a raw json format with the `-m` (duMp) switch, e.g:
 
 ```sh
-grin-wallet repost -i 3 -m tx_3.json
+$ grin-wallet repost -i 3 -m tx_3.json
 ```
 
 This will create a file called tx_3.json containing your raw transaction data. Note that this formatting in the file isn't yet very user-readable.
@@ -652,7 +657,7 @@ For these reasons, you should be fairly sure that nobody will attempt to post an
 To attempt a repair, ensure a wallet listener isn't running, and enter:
 
 ```sh
-grin-wallet check
+$ grin-wallet check
 ```
 
 The operation may take some time (it's advised to only perform this operation using a release build,) and it will report any inconsistencies it finds and repairs it makes. Once it's done, the state of your wallet outputs should match the contents of the chain's UTXO set.
@@ -667,7 +672,7 @@ This command acts similarly to the check command in that it scans the UTXO set f
 Generate an empty wallet somewhere with:
 
 ```sh
-grin-wallet init -h
+$ grin-wallet init -h
 ```
 
 Delete the newly generated wallet seed file:
@@ -682,7 +687,7 @@ Copy your backed up `wallet.seed` file into the new `wallet_data` directory.
 Create a new wallet using the `-r` flag:
 
 ```sh
-grin-wallet init -r
+$ grin-wallet init -r
 ```
 
 or to create in the current directory instead of in ~/.grin:
@@ -700,7 +705,7 @@ Ensure the Grin node with which your wallet is communicating is running, and mak
 Then:
 
 ```sh
-grin-wallet restore
+$ grin-wallet restore
 ```
 
 Note this operation can potentially take a long time. Once it's done, your wallet outputs should be restored, and you'll be able to transact with your restored wallet as before the backup. Your transaction log history is not restored, and will simply contain incoming transactions for each output found.
@@ -710,7 +715,7 @@ Note this operation can potentially take a long time. Once it's done, your walle
 Change wallet password.
 
 ```Bash
-grin-wallet passwd
+$ grin-wallet passwd
 
 Password: 
 Changing password for wallet. Please Input your new password.
@@ -726,7 +731,7 @@ Export or verify a transaction proof.
 ### Export a Transaction Proof
 
 ```Bash
-grin-wallet proof export -i 113 -f tx113.proof -m "an optional proof message here!"
+$ grin-wallet proof export -i 113 -f tx113.proof -m "an optional proof message here!"
 
 Proof exported to tx113.proof
 This file proves that 0.900000000 grin was sent.
@@ -743,7 +748,7 @@ Command 'proof' completed successfully
 ### Verify a Transaction Proof
 
 ```Bash
-grin-wallet proof verify -f tx113.proof
+$ grin-wallet proof verify -f tx113.proof
 
 This file proves that 0.900000000 grin was sent.
 To:	tn1-qw3x5lvq-zu4mx5dzdr483hy-allyv00r0yualjs-y8vjqqpff730w8z-h7cwu3
@@ -766,13 +771,13 @@ Grin comes bundled with an experimental keybase.io plugin. The keybase client mu
 
 Recipient starts a keybase listener.
 ```sh
-grin-wallet listen -m keybase
+$ grin-wallet listen -m keybase
 ```
 
 Sender creates a transaction, sends it to the recipient and awaits for the reply.
 
 ```sh
-grin-wallet send <amount> -m keybase -d <recipient>
+$ grin-wallet send <amount> -m keybase -d <recipient>
 ```
 
 Where recipient is a keybase username. If everything goes well the transaction is finalized and sent to the node for broadcasting.
