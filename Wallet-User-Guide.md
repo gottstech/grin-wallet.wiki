@@ -359,7 +359,7 @@ grin-wallet send -f -d "http://192.168.0.10:13415" -g "This is from Dave" 60.00
 
 The most simple way for personal user to receive Grin is to use the Grin Relay service, the usage looks like this:
 ```Bash
-grin-wallet --floonet send 0.9 -d tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp -m relay
+grin-wallet --floonet send -d tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp 0.9
 ```
 Put the payee's Grin Relay address as the destination and method with `relay`. Here the address `tn1-qgfaqdqy-vm8ryd2k6zfp6cm-359cs4gnudxhljm-d0v38yut4u9r7rg-93d4jp` is a Floonet address.
 
