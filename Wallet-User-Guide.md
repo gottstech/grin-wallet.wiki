@@ -23,6 +23,7 @@
     - [check](#check)
     - [restore](#restore)
     - [passwd](#passwd)
+    - [address](#address)
     - [proof](#proof)
 - [Wallet Plugins](#wallet-plugins)
     - [Keybase](#keybase)
@@ -722,6 +723,17 @@ Changing password for wallet. Please Input your new password.
 Password: 
 Confirm Password: 
 Command 'passwd' completed successfully
+```
+## Address
+
+Query current Grin Relay receiving address.
+
+```Bash
+$ grin-wallet address
+
+Your current Grin Relay address for receiving: gn1-qfy4n9rh-j8lfa7342rzcpt7-lj2sqgd4lryum25-ss2gnfa3t43z3a6-n8va0s
+(Please run `grin-wallet listen` for receiving Grin on this address.)
+Command 'address' completed successfully
 ```
 
 ## Proof
