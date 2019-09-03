@@ -171,7 +171,7 @@ file_log_level = "Info"
 ## Wallet Version Check
 
 ```sh
-curl -0 -XPOST --data '{"jsonrpc":"2.0","method":"check_version","params":[],"id":1}' http://sga.grin.icu:13415/v2/foreign
+curl -0 -XPOST --data '{"jsonrpc":"2.0","method":"check_version","params":[],"id":1}' http://127.0.0.1:13415/v2/foreign
 
 {
   "id": 1,
