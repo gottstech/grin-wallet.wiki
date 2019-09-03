@@ -5,6 +5,7 @@ RECENT CHANGES:
 # Grin Wallet API Guide
 - [General Information](#general-information)
 - [Wallet Query via API](#wallet-query-apis)
+    - [Wallet Version Check](#wallet-version-check)
     - [Wallet Summary Query](#wallet-summary-query)
     - [`retrieve_txs`](#transaction-query)
       - [Transactions Query](#transactions-query)
@@ -166,6 +167,27 @@ file_log_level = "Info"
 # Wallet Query APIs
 
 **Note**:  ***For easiness of demo these APIs usage, I use `curl` to simulate JSON-RPC API calls, for all the following demo examples.***
+
+## Wallet Version Check
+
+```sh
+curl -0 -XPOST --data '{"jsonrpc":"2.0","method":"check_version","params":[],"id":1}' http://sga.grin.icu:13415/v2/foreign
+
+{
+  "id": 1,
+  "jsonrpc": "2.0",
+  "result": {
+    "Ok": {
+      "foreign_api_version": 2,
+      "supported_slate_versions": [
+        "V2"
+      ]
+    }
+  }
+}
+```
+The wallet client is suggested to check the transaction party's wallet version with this API, before starting a transaction.
+
 
 ## Wallet Summary Query
 
